@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Social Icons Inside FAB</title>
+
+<!-- Font Awesome 5 (Stable) -->
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+/>
+
+<style>
+:root {
+  --fab-size: 56px;
+  --fab-bg: #4285f4;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #eff8e2;
+  font-family: system-ui, sans-serif;
+}
+
+/* Wrapper */
+.wrapper {
+  position: relative;
+  width: var(--fab-size);
+  height: var(--fab-size);
+}
+
+/* Hidden checkbox */
+.wrapper input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* FAB */
+.fab {
+  width: var(--fab-size);
+  height: var(--fab-size);
+  background: var(--fab-bg);
+  border-radius: 50%;
+  box-shadow: 0 6px 14px rgba(0,0,0,.25);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Icon layers */
+.fab i {
+  position: absolute;
+  transition: .35s ease;
+}
+
+/* + icon (default) */
+.fab .icon-open {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* × icon (hidden by default) */
+.fab .icon-close {
+  opacity: 0;
+  transform: scale(.4) rotate(-90deg);
+}
+
+/* Toggle icons */
+.wrapper input:checked + .fab .icon-open {
+  opacity: 0;
+  transform: scale(.4) rotate(90deg);
+}
+
+.wrapper input:checked + .fab .icon-close {
+  opacity: 1;
+  transform: scale(1) rotate(0);
+}
+
+/* Floating social bar */
+.fac {
+  position: absolute;
+  top: -266px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 234px;
+  background: #fff;
+  border-radius: 55px;
+  padding: 10px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .25);
+  opacity: 0;
+  pointer-events: none;
+  transition: .3s ease;
+}
+
+.wrapper input:checked ~ .fac {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Social links */
+.fac a {
+  font-size: 22px;
+  transition: transform .2s ease;
+}
+
+/*.fac a:hover {*/
+/*  transform: scale(1.2);*/
+/*}*/
+
+.fac a.facebook  { color: #1877f2; }
+.fac a.twitter   { color: #1877f2; }
+.fac a.instagram { color: #1877f2; }
+.fac a.linkedin  { color: #1877f2; }
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+  <input type="checkbox">
+
+  <!-- FAB -->
+  <div class="fab">
+    <i class="fas fa-plus icon-open"></i>
+    <i class="fas fa-times icon-close"></i>
+  </div>
+
+  <!-- Social menu -->
+  <div class="fac">
+    <a class="facebook" href="#"><i class="fab fa-facebook-f"></i></a>
+    <a class="twitter" href="#"><i class="fab fa-twitter"></i></a>
+    <a class="instagram" href="#"><i class="fab fa-instagram"></i></a>
+    <a class="linkedin" href="#"><i class="fab fa-linkedin-in"></i></a>
+  </div>
+</div>
+
+</body>
+</html>
